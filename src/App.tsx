@@ -9,6 +9,7 @@ import About from './components/About';
 import Services from './components/Services';
 import WorkGrid from './components/WorkGrid';
 import Process from './components/Process';
+import Testimonials from './components/Testimonials';
 import Contact from './components/Contact';
 import Footer from './components/Footer';
 import CustomCursor from './components/CustomCursor';
@@ -66,6 +67,7 @@ function AppContent() {
               <Services />
               <WorkGrid />
               <Process />
+              <Testimonials />
               <Contact />
             </motion.div>
           )}

@@ -1,59 +1,21 @@
-import { Project, Service, Step } from './types';
+import { Project, Service, Step, TestimonialItem } from './types';
 
+/**
+ * Completed Web Development portfolio projects.
+ * To add a new project, upload its screenshot(s) into `/public/projects/`
+ * and append a new `Project` object below with `category: 'Web Development'`.
+ */
 export const PROJECTS: Project[] = [
   {
-    id: '1',
-    title: 'Neon Nexus',
-    category: 'Branding',
-    image: 'https://picsum.photos/seed/neon/800/600',
-    link: '#',
-    description: 'Immersive cyberpunk identity system with dynamic color shifting.',
-    year: '2024',
-  },
-  {
-    id: '2',
-    title: 'EcoSphere App',
-    category: 'UI/UX',
-    image: 'https://picsum.photos/seed/eco/800/600',
-    link: '#',
-    description: 'A sustainable lifestyle tracker with gamified ecological impact metrics.',
-    year: '2024',
-  },
-  {
-    id: '3',
-    title: 'Modernist Portfolio',
-    category: 'Web Design',
-    image: 'https://picsum.photos/seed/folio/800/600',
-    link: '#',
-    description: 'Minimalist editorial-style portfolio for a leading architectural firm.',
-    year: '2023',
-  },
-  {
-    id: '4',
-    title: 'Vanguard Visuals',
-    category: 'Motion',
-    image: 'https://picsum.photos/seed/vanguard/800/600',
-    link: '#',
-    description: 'Set of high-energy motion graphics for a global fintech launch.',
-    year: '2023',
-  },
-  {
-    id: '5',
-    title: 'Cyber Circuit',
-    category: 'Branding',
-    image: 'https://picsum.photos/seed/cyber/800/600',
-    link: '#',
-    description: 'Technical brand architecture for a cutting-edge robotics laboratory.',
-    year: '2022',
-  },
-  {
-    id: '6',
-    title: 'Aura Studio',
-    category: 'UI/UX',
-    image: 'https://picsum.photos/seed/aura/800/600',
-    link: '#',
-    description: 'Clean and ethereal user interface for a holistic wellness platform.',
-    year: '2022',
+    id: '01',
+    title: 'Gmaastar – Instruments Machine Controls',
+    category: 'Web Development',
+    image: '/projects/gmaastar-preview.png',
+    screenshots: ['/projects/gmaastar-preview.png'],
+    link: 'https://gmaastar.vercel.app/',
+    description:
+      'Industrial business website for Gmaastar Instruments – Machine Controls in Rajkot, Gujarat, showcasing balancing machines, encoder controls, and enquiry flows.',
+    year: '2026',
   },
 ];
 
@@ -146,3 +108,25 @@ export const PROCESS_STEPS: Step[] = [
     description: 'Bringing the vision to life with meticulous attention to detail and craftsmanship.',
   },
 ];
+
+/**
+ * Future-ready client testimonials & completed client showcase entries.
+ * To publish verified client feedback for an existing entry, replace `feedback: null`
+ * with the client's actual quote string. To add new clients, append another object
+ * following the same TestimonialItem structure — the slider activates automatically.
+ */
+export const TESTIMONIALS: TestimonialItem[] = [
+  {
+    id: 'gmaastar',
+    clientName: 'Gmaastar',
+    companyName: 'Instruments Machine Controls',
+    clientLogo: '/logos/gmaastar-logo.svg',
+    feedback: null,
+    projectName: 'Business Website Design & Development',
+    projectStatus: 'Completed',
+    location: 'Rajkot, Gujarat',
+    liveUrl: 'https://gmaastar.vercel.app/',
+    year: '2026',
+  },
+];
+

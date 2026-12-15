@@ -5,12 +5,10 @@ import { ExternalLink } from 'lucide-react';
 import ProgressiveImage from './ProgressiveImage';
 
 export default function Portfolio() {
-  const [filter, setFilter] = useState('All');
-  const categories = ['All', ...new Set(PROJECTS.map((p) => p.category))];
+  const categories = ['Web Development'];
+  const [filter, setFilter] = useState(categories[0]);
 
-  const filteredProjects = filter === 'All' 
-    ? PROJECTS 
-    : PROJECTS.filter((p) => p.category === filter);
+  const filteredProjects = PROJECTS.filter((p) => p.category === filter);
 
   return (
     <section id="work" className="py-24 md:py-40 md:pl-20 bg-bg border-t border-border">
@@ -24,7 +22,7 @@ export default function Portfolio() {
               transition={{ duration: 0.8, ease: "easeOut" }}
               className="text-[#888] text-[10px] sm:text-xs font-medium uppercase tracking-[0.3em]"
             >
-              // DEMO & CONCEPT WORK
+              // COMPLETED CLIENT WORK
             </motion.div>
             <motion.h2 
               initial={{ opacity: 0, y: 20 }}
@@ -89,11 +87,11 @@ export default function Portfolio() {
                 <ProgressiveImage
                   src={project.image}
                   alt={project.title}
-                  className="w-full h-full object-cover transition-transform duration-1000 group-hover:scale-105"
+                  className="w-full h-full object-cover object-top transition-transform duration-1000 group-hover:scale-105"
                 />
                 
                 {/* Overlay */}
-                <div className="absolute inset-0 bg-bg/95 opacity-0 group-hover:opacity-100 transition-all duration-700 ease-[cubic-bezier(0.215,0.61,0.355,1)] flex flex-col justify-between p-10 border border-accent/20 rounded-2xl backdrop-blur-sm">
+                <div className="absolute inset-0 bg-bg/95 opacity-0 group-hover:opacity-100 transition-all duration-700 ease-[cubic-bezier(0.215,0.61,0.355,1)] flex flex-col justify-between p-6 sm:p-8 lg:p-10 border border-accent/20 rounded-2xl backdrop-blur-sm">
                   <div className="flex justify-between items-start">
                     <div className="flex flex-col gap-1">
                       <span className="text-accent text-[10px] font-mono uppercase tracking-[0.2em]">{project.category}</span>
@@ -111,10 +109,10 @@ export default function Portfolio() {
                   <motion.div
                     initial={{ y: 20, opacity: 0 }}
                     whileInView={{ y: 0, opacity: 1 }}
-                    className="space-y-4"
+                    className="space-y-2.5 sm:space-y-4"
                   >
-                    <h3 className="text-3xl sm:text-4xl font-black leading-tight uppercase italic">{project.title}</h3>
-                    <p className="text-white/60 text-xs sm:text-sm leading-relaxed max-w-[240px] opacity-0 group-hover:opacity-100 transition-opacity duration-700 delay-100">
+                    <h3 className="text-xl sm:text-2xl lg:text-3xl font-black leading-tight uppercase italic">{project.title}</h3>
+                    <p className="text-white/60 text-xs sm:text-sm leading-relaxed max-w-[280px] line-clamp-3 sm:line-clamp-none opacity-0 group-hover:opacity-100 transition-opacity duration-700 delay-100">
                       {project.description}
                     </p>
                     
@@ -122,10 +120,12 @@ export default function Portfolio() {
                       initial={{ y: 10, opacity: 0 }}
                       whileInView={{ y: 0, opacity: 1 }}
                       transition={{ delay: 0.2 }}
-                      className="pt-4"
+                      className="pt-2 sm:pt-4"
                     >
                       <motion.a
                         href={project.link}
+                        target="_blank"
+                        rel="noopener noreferrer"
                         whileHover={{ 
                           x: 15, 
                           y: -4,
@@ -136,9 +136,9 @@ export default function Portfolio() {
                         }}
                         whileTap={{ scale: 0.95 }}
                         transition={{ type: "spring", stiffness: 400, damping: 12 }}
-                        className="inline-flex items-center gap-4 bg-white text-black px-10 py-5 rounded-full text-[10px] font-black uppercase tracking-[0.2em] transition-all shadow-xl"
+                        className="inline-flex items-center gap-3 sm:gap-4 bg-white text-black px-6 py-3 sm:px-8 sm:py-4 lg:px-10 lg:py-5 rounded-full text-[10px] font-black uppercase tracking-[0.2em] transition-all shadow-xl whitespace-nowrap"
                       >
-                        View Details
+                        View Live Website
                         <ExternalLink size={16} />
                       </motion.a>
                     </motion.div>

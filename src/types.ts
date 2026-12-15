@@ -3,6 +3,7 @@ export interface Project {
   title: string;
   category: string;
   image: string;
+  screenshots?: string[];
   link: string;
   description?: string;
   year?: string;
@@ -21,3 +22,18 @@ export interface Step {
   title: string;
   description: string;
 }
+
+export interface TestimonialItem {
+  id: string;
+  clientName: string;
+  companyName: string;
+  clientLogo?: string;
+  clientPhoto?: string;
+  feedback: string | null;
+  projectName: string;
+  projectStatus: 'Completed' | 'In Progress';
+  location?: string;
+  liveUrl?: string;
+  year?: string;
+}
+
