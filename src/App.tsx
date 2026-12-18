@@ -25,13 +25,20 @@ function AppContent() {
 
   return (
     <div className="min-h-screen font-sans">
+      <a
+        href="#main-content"
+        className="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-[200] focus:px-4 focus:py-2 focus:rounded-lg focus:bg-[#10b981] focus:text-[#070708] focus:text-xs focus:font-bold focus:uppercase focus:tracking-wider"
+      >
+        Skip to main content
+      </a>
       <ScrollProgressBar />
       <CustomCursor />
       <Navbar />
 
       {/* Cinematic Curtain Page Transition Overlay */}
       <div 
-        id="transition-curtain-container" 
+        id="transition-curtain-container"
+        aria-hidden="true"
         className="fixed inset-0 z-[120] pointer-events-none overflow-hidden"
       >
         <div 
@@ -52,7 +59,7 @@ function AppContent() {
         </div>
       </div>
 
-      <main>
+      <main id="main-content" tabIndex={-1} className="focus:outline-none">
         <AnimatePresence mode="wait">
           {page === 'home' && (
             <motion.div

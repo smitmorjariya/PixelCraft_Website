@@ -91,7 +91,7 @@ export default function Portfolio() {
                 />
                 
                 {/* Overlay */}
-                <div className="absolute inset-0 bg-bg/95 opacity-0 group-hover:opacity-100 transition-all duration-700 ease-[cubic-bezier(0.215,0.61,0.355,1)] flex flex-col justify-between p-6 sm:p-8 lg:p-10 border border-accent/20 rounded-2xl backdrop-blur-sm">
+                <div className="absolute inset-0 bg-bg/95 opacity-0 group-hover:opacity-100 group-focus-within:opacity-100 transition-all duration-700 ease-[cubic-bezier(0.215,0.61,0.355,1)] flex flex-col justify-between p-6 sm:p-8 lg:p-10 border border-accent/20 rounded-2xl backdrop-blur-sm">
                   <div className="flex justify-between items-start">
                     <div className="flex flex-col gap-1">
                       <span className="text-accent text-[10px] font-mono uppercase tracking-[0.2em]">{project.category}</span>
@@ -100,7 +100,7 @@ export default function Portfolio() {
                     <motion.div
                       initial={{ opacity: 0, x: 10 }}
                       whileInView={{ opacity: 1, x: 0 }}
-                      className="label-micro opacity-40 group-hover:opacity-100"
+                      className="label-micro opacity-40 group-hover:opacity-100 group-focus-within:opacity-100"
                     >
                       Project {project.id}
                     </motion.div>
@@ -112,7 +112,7 @@ export default function Portfolio() {
                     className="space-y-2.5 sm:space-y-4"
                   >
                     <h3 className="text-xl sm:text-2xl lg:text-3xl font-black leading-tight uppercase italic">{project.title}</h3>
-                    <p className="text-white/60 text-xs sm:text-sm leading-relaxed max-w-[280px] line-clamp-3 sm:line-clamp-none opacity-0 group-hover:opacity-100 transition-opacity duration-700 delay-100">
+                    <p className="text-white/60 text-xs sm:text-sm leading-relaxed max-w-[280px] line-clamp-3 sm:line-clamp-none opacity-0 group-hover:opacity-100 group-focus-within:opacity-100 transition-opacity duration-700 delay-100">
                       {project.description}
                     </p>
                     

@@ -1,5 +1,6 @@
 import { motion } from 'motion/react';
 import { SERVICES } from '../constants';
+import { useNavigation } from './NavigationContext';
 import { 
   PenTool, 
   FileText, 
@@ -31,12 +32,7 @@ const icons = {
 };
 
 export default function Services() {
-  const openWhatsApp = (serviceName: string) => {
-    const phoneNumber = "918160888895";
-    const message = `Hello PixelCraft Team,\n\nI’m interested in your *${serviceName}* service.\n\nCould you please share more details regarding:\n• Requirements\n• Pricing\n• Timeline\n• Process\n\nLooking forward to your response.\n\nRegards,\n[User Name]`;
-    const encodedMessage = encodeURIComponent(message);
-    window.open(`https://wa.me/${phoneNumber}?text=${encodedMessage}`, '_blank');
-  };
+  const { openWhatsAppPopup } = useNavigation();
 
   return (
     <section id="services" className="py-24 md:py-40 md:pl-20">
@@ -53,19 +49,22 @@ export default function Services() {
             {SERVICES.map((service, idx) => {
               const Icon = icons[service.icon as keyof typeof icons] || Globe;
               return (
-                <motion.div
+                <motion.button
                   key={service.id}
+                  type="button"
                   initial="initial"
                   whileHover="hover"
+                  whileFocus="hover"
                   whileInView="animate"
-                  viewport={{ once: true }}
-                  transition={{ duration: 0.5, delay: idx * 0.1 }}
+                  viewport={{ once: true, amount: 0.1 }}
+                  transition={{ duration: 0.45, delay: Math.min(idx * 0.05, 0.3) }}
                   variants={{
-                    initial: { opacity: 0, y: 30 },
+                    initial: { opacity: 0, y: 24 },
                     animate: { opacity: 1, y: 0 }
                   }}
-                  onClick={() => openWhatsApp(service.title)}
-                  className="group cursor-pointer border-l border-white/5 pl-8 py-4 hover:border-accent transition-all duration-500 relative"
+                  onClick={() => openWhatsAppPopup(service.title)}
+                  aria-label={`Inquire about ${service.title} via WhatsApp`}
+                  className="group w-full text-left cursor-pointer border-l border-white/10 pl-8 py-4 hover:border-accent focus-visible:border-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent/60 rounded-r-lg transition-all duration-300 relative"
                 >
                   <div className="flex items-center gap-4 mb-5">
                     <motion.div
@@ -76,11 +75,11 @@ export default function Services() {
                       transition={{ type: "spring", stiffness: 400, damping: 10 }}
                       className="w-12 h-12 flex items-center justify-center bg-white/5 rounded-lg text-white/40 group-hover:bg-accent/10 group-hover:text-accent transition-all duration-300 flex-shrink-0"
                     >
-                      <Icon size={24} />
+                      <Icon size={24} aria-hidden="true" />
                     </motion.div>
                     <div className="flex flex-col">
-                      <span className="text-[10px] font-mono text-accent/40 mb-1">0{idx + 1}</span>
-                      <motion.h4 
+                      <span className="text-[10px] font-mono text-accent/60 mb-1">0{idx + 1}</span>
+                      <motion.h3 
                         variants={{
                           initial: { x: 0, color: "rgba(255, 255, 255, 0.9)" },
                           hover: { x: 5, color: "#10b981" }
@@ -89,26 +88,24 @@ export default function Services() {
                         className="text-xl font-black uppercase tracking-tight leading-tight"
                       >
                         {service.title}
-                      </motion.h4>
+                      </motion.h3>
                     </div>
                   </div>
-                  <p className="text-white/40 text-sm leading-relaxed group-hover:text-white/70 transition-colors max-w-sm mb-6">{service.description}</p>
+                  <p className="text-white/50 text-sm leading-relaxed group-hover:text-white/75 transition-colors max-w-sm mb-5">{service.description}</p>
                   
-                  <motion.div
-                    variants={{
-                      initial: { opacity: 0, x: -10 },
-                      hover: { opacity: 1, x: 0 }
-                    }}
-                    className="flex items-center gap-2 text-[10px] font-bold uppercase tracking-widest text-accent"
-                  >
-                    <MessageSquare size={14} />
+                  <div className="inline-flex items-center gap-2 text-[11px] font-bold uppercase tracking-widest text-accent/85 group-hover:text-accent group-focus-visible:text-accent transition-colors duration-300">
+                    <MessageSquare size={14} aria-hidden="true" className="shrink-0" />
                     <span>Inquire via WhatsApp</span>
-                    <ArrowUpRight size={14} />
-                  </motion.div>
+                    <ArrowUpRight
+                      size={14}
+                      aria-hidden="true"
+                      className="shrink-0 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-focus-visible:translate-x-0.5 group-focus-visible:-translate-y-0.5"
+                    />
+                  </div>
 
                   {/* Subtle background glow on hover */}
                   <div className="absolute inset-0 bg-accent/5 opacity-0 group-hover:opacity-100 blur-3xl transition-opacity pointer-events-none -z-10" />
-                </motion.div>
+                </motion.button>
               );
             })}
           </div>

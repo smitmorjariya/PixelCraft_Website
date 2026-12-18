@@ -7,6 +7,7 @@ import {
   validateWhatsAppForm,
   type WhatsAppFormErrors,
 } from '../utils/whatsappContact';
+import { useNavigation } from './NavigationContext';
 
 const WhatsAppIcon = ({ size = 24 }: { size?: number }) => (
   <svg
@@ -22,7 +23,13 @@ const WhatsAppIcon = ({ size = 24 }: { size?: number }) => (
 );
 
 export default function WhatsAppWidget() {
-  const [isOpen, setIsOpen] = useState(false);
+  const {
+    isWhatsAppOpen: isOpen,
+    preselectedService,
+    closeWhatsAppPopup,
+    toggleWhatsAppPopup,
+    setPreselectedService,
+  } = useNavigation();
   const [fullName, setFullName] = useState('');
   const [mobileNumber, setMobileNumber] = useState('');
   const [errors, setErrors] = useState<WhatsAppFormErrors>({});
@@ -42,13 +49,14 @@ export default function WhatsAppWidget() {
   useEffect(() => {
     if (!isOpen) return;
 
+    setSubmittedUrl(null);
     const focusTimer = setTimeout(() => {
       nameInputRef.current?.focus();
     }, 180);
 
     const handleKeyDown = (event: KeyboardEvent) => {
       if (event.key === 'Escape') {
-        setIsOpen(false);
+        closeWhatsAppPopup();
       }
     };
 
@@ -57,7 +65,7 @@ export default function WhatsAppWidget() {
       clearTimeout(focusTimer);
       window.removeEventListener('keydown', handleKeyDown);
     };
-  }, [isOpen]);
+  }, [isOpen, preselectedService, closeWhatsAppPopup]);
 
   const handleNameChange = (e: ChangeEvent<HTMLInputElement>) => {
     const nextName = e.target.value;
@@ -103,7 +111,11 @@ export default function WhatsAppWidget() {
       return;
     }
 
-    const whatsappUrl = buildWhatsAppUrl({ fullName, mobileNumber });
+    const whatsappUrl = buildWhatsAppUrl({
+      fullName,
+      mobileNumber,
+      service: preselectedService,
+    });
     setSubmittedUrl(whatsappUrl);
     openClickToChat(whatsappUrl);
   };
@@ -157,7 +169,7 @@ export default function WhatsAppWidget() {
 
                 <button
                   type="button"
-                  onClick={() => setIsOpen(false)}
+                  onClick={closeWhatsAppPopup}
                   aria-label="Close WhatsApp contact form"
                   className="w-9 h-9 rounded-full border border-white/[0.1] bg-white/[0.03] text-white/60 hover:text-white hover:border-[#10b981]/50 hover:bg-[#10b981]/10 flex items-center justify-center shrink-0 transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#10b981] cursor-pointer"
                 >
@@ -166,6 +178,29 @@ export default function WhatsAppWidget() {
               </div>
 
               <form onSubmit={handleSubmit} noValidate className="space-y-4">
+                {preselectedService && (
+                  <div className="flex items-center justify-between gap-2 rounded-xl border border-[#10b981]/30 bg-[#10b981]/[0.08] px-3.5 py-2 text-xs">
+                    <div className="min-w-0">
+                      <span className="text-[10px] font-mono uppercase tracking-wider text-white/50 block">
+                        Service Selected
+                      </span>
+                      <span className="font-semibold text-[#10b981] truncate block">
+                        {preselectedService}
+                      </span>
+                    </div>
+                    <button
+                      type="button"
+                      onClick={() => {
+                        setPreselectedService(null);
+                        setSubmittedUrl(null);
+                      }}
+                      aria-label={`Clear selected service ${preselectedService}`}
+                      className="w-7 h-7 rounded-full border border-white/10 text-white/60 hover:text-white hover:border-white/25 flex items-center justify-center shrink-0 transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#10b981]"
+                    >
+                      <X size={13} />
+                    </button>
+                  </div>
+                )}
                 <div className="space-y-1.5">
                   <label
                     htmlFor="wa-full-name"
@@ -319,7 +354,7 @@ export default function WhatsAppWidget() {
 
         <motion.button
           type="button"
-          onClick={() => setIsOpen((prev) => !prev)}
+          onClick={toggleWhatsAppPopup}
           aria-label={isOpen ? 'Minimize WhatsApp widget' : 'Open WhatsApp contact form'}
           aria-expanded={isOpen}
           aria-controls="whatsapp-contact-popup"

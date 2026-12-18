@@ -46,9 +46,9 @@ export default function ProgressiveImage({ src, alt, className = '' }: Progressi
     };
   }, []);
 
-  // Prefetch low-res placeholder image once component is close to the viewport
+  // Prefetch low-res placeholder image only if it differs from main src
   useEffect(() => {
-    if (!isInView) return;
+    if (!isInView || lowResSrc === src) return;
 
     let active = true;
     const lowResImg = new Image();
@@ -61,15 +61,16 @@ export default function ProgressiveImage({ src, alt, className = '' }: Progressi
     return () => {
       active = false;
     };
-  }, [lowResSrc, isInView]);
+  }, [lowResSrc, src, isInView]);
 
   return (
     <div ref={containerRef} className="relative w-full h-full overflow-hidden bg-[#070707] rounded-2xl select-none">
       {/* 1. Blur-up Low-Resolution Miniature Placeholder */}
-      {isInView && isLowResLoaded && !isHighResLoaded && (
+      {isInView && isLowResLoaded && !isHighResLoaded && lowResSrc !== src && (
         <img
           src={lowResSrc}
-          alt={alt}
+          alt=""
+          aria-hidden="true"
           className="absolute inset-0 w-full h-full object-cover scale-110 filter blur-xl opacity-60 transition-opacity duration-1000 pointer-events-none"
           referrerPolicy="no-referrer"
         />
@@ -77,7 +78,7 @@ export default function ProgressiveImage({ src, alt, className = '' }: Progressi
 
       {/* 2. Premium Shimmer Loader & Minimal Cyber Branding */}
       {!isHighResLoaded && (
-        <div className="absolute inset-0 flex items-center justify-center bg-[#070707]">
+        <div aria-hidden="true" className="absolute inset-0 flex items-center justify-center bg-[#070707]">
           {/* Hardware-accelerated scanning shimmer overlay */}
           <motion.div
             animate={{
@@ -109,6 +110,8 @@ export default function ProgressiveImage({ src, alt, className = '' }: Progressi
         <img
           src={src}
           alt={alt}
+          loading="lazy"
+          decoding="async"
           onLoad={() => setIsHighResLoaded(true)}
           className={`${className} transition-all duration-[1200ms] ease-[cubic-bezier(0.16,1,0.3,1)] ${
             isHighResLoaded 

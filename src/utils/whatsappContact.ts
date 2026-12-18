@@ -3,6 +3,7 @@ export const PIXELCRAFT_WHATSAPP_NUMBER = '918160888895';
 export interface WhatsAppFormValues {
   fullName: string;
   mobileNumber: string;
+  service?: string | null;
 }
 
 export interface WhatsAppFormErrors {
@@ -51,12 +52,16 @@ export function validateWhatsAppForm(values: WhatsAppFormValues): WhatsAppFormEr
 
 export function buildWhatsAppMessage(values: WhatsAppFormValues): string {
   const visitorName = values.fullName.trim();
+  const selectedService = values.service?.trim();
+  const interestLine = selectedService
+    ? `I'm interested in your ${selectedService} service.`
+    : "I'm interested in your services.";
 
   return `Hello PixelCraft Team! 👋
 
 I'm ${visitorName}
 
-I'm interested in your services.
+${interestLine}
 
 I'd like to know more about PixelCraft | Creative Studio.
 

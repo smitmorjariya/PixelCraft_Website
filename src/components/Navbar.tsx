@@ -100,8 +100,14 @@ export default function Navbar() {
   // Synchronize animations when menu state changes
   useEffect(() => {
     const tl = gsap.timeline({ paused: true });
+    const handleEscape = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') {
+        setIsMenuOpen(false);
+      }
+    };
 
     if (isMenuOpen) {
+      window.addEventListener('keydown', handleEscape);
       // Prevent body scrolling
       document.body.style.overflow = 'hidden';
       document.body.classList.add('mobile-menu-active');
@@ -278,6 +284,7 @@ export default function Navbar() {
     }
 
     return () => {
+      window.removeEventListener('keydown', handleEscape);
       document.body.style.overflow = '';
       document.body.classList.remove('mobile-menu-active');
     };
@@ -346,12 +353,14 @@ export default function Navbar() {
     <>
       {/* Rail Nav (Desktop Only) */}
       <aside className="fixed top-0 left-0 h-screen w-20 border-r border-border hidden md:flex flex-col justify-between items-center py-10 z-50 bg-bg">
-        <div 
+        <button
+          type="button"
           onClick={() => setPage('home')}
-          className="rail-text font-black text-2xl tracking-tighter text-white cursor-pointer hover:text-accent transition-colors duration-300"
+          aria-label="PixelCraft Home"
+          className="rail-text font-black text-2xl tracking-tighter text-white cursor-pointer hover:text-accent transition-colors duration-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent rounded"
         >
           PIXELCRAFT<span className="text-accent">.</span>
-        </div>
+        </button>
         <nav className="rail-text flex gap-8 label-micro">
           {navLinks.map((link) => (
             <motion.a 
@@ -399,15 +408,17 @@ export default function Navbar() {
         </div>
         
         {/* Mobile Logo */}
-        <div 
+        <button
+          type="button"
           onClick={() => {
             if (isMenuOpen) setIsMenuOpen(false);
             setPage('home');
           }}
-          className="md:hidden font-black text-xl tracking-tighter text-white cursor-pointer hover:text-accent transition-colors duration-300 z-[75]"
+          aria-label="PixelCraft Home"
+          className="md:hidden font-black text-xl tracking-tighter text-white cursor-pointer hover:text-accent transition-colors duration-300 z-[75] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent rounded"
         >
           PIXELCRAFT<span className="text-accent">.</span>
-        </div>
+        </button>
 
         <div className="flex items-center gap-8">
           <div className="hidden sm:block text-right min-w-[100px]">
@@ -440,9 +451,12 @@ export default function Navbar() {
 
       {/* Mobile Toggle Button (Direct top-level fixed element to bypass layout parent z-index context issues) */}
       <button
+        type="button"
         onClick={() => setIsMenuOpen(!isMenuOpen)}
         className="fixed top-0 right-10 h-20 flex flex-col justify-center items-end gap-[6px] z-[70] md:hidden cursor-pointer w-12"
         aria-label="Toggle Menu"
+        aria-expanded={isMenuOpen}
+        aria-controls="fullscreen-mobile-overlay"
       >
         <span
           ref={hLine1Ref}
@@ -462,6 +476,7 @@ export default function Navbar() {
       <div
         ref={overlayRef}
         id="fullscreen-mobile-overlay"
+        aria-hidden={!isMenuOpen}
         data-lenis-prevent
         style={{ 
           scale: 1.05,

@@ -29,7 +29,12 @@ export interface TestimonialItem {
   companyName: string;
   clientLogo?: string;
   clientPhoto?: string;
+  feedbackHeading?: string | null;
   feedback: string | null;
+  reviewerName?: string;
+  reviewerRole?: string;
+  reviewerBusiness?: string;
+  feedbackStatusLabel?: string;
   projectName: string;
   projectStatus: 'Completed' | 'In Progress';
   location?: string;

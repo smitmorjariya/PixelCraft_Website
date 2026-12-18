@@ -279,12 +279,14 @@ export default function Contact() {
 
                   <div className="grid md:grid-cols-2 gap-5">
                     <div className="space-y-1">
-                      <label className="text-[10px] uppercase tracking-widest font-bold text-muted ml-2">Name</label>
+                      <label htmlFor="contact-name" className="text-[10px] uppercase tracking-widest font-bold text-muted ml-2">Name</label>
                       <input
+                        id="contact-name"
                         name="name"
                         value={formData.name}
                         onChange={handleChange}
                         type="text"
+                        autoComplete="name"
                         className={`w-full bg-bg border ${errors.name ? 'border-red-500/50' : 'border-border'} p-4 rounded-xl focus:outline-none focus:border-accent transition-all duration-300 text-sm`}
                         placeholder="Your Name"
                       />
@@ -304,12 +306,14 @@ export default function Contact() {
                       </div>
                     </div>
                     <div className="space-y-1">
-                      <label className="text-[10px] uppercase tracking-widest font-bold text-muted ml-2">Email</label>
+                      <label htmlFor="contact-email" className="text-[10px] uppercase tracking-widest font-bold text-muted ml-2">Email</label>
                       <input
+                        id="contact-email"
                         name="email"
                         value={formData.email}
                         onChange={handleChange}
                         type="email"
+                        autoComplete="email"
                         className={`w-full bg-bg border ${errors.email ? 'border-red-500/50' : 'border-border'} p-4 rounded-xl focus:outline-none focus:border-accent transition-all duration-300 text-sm`}
                         placeholder="your@email.com"
                       />
@@ -332,12 +336,14 @@ export default function Contact() {
 
                   <div className="grid md:grid-cols-2 gap-5">
                     <div className="space-y-1">
-                      <label className="text-[10px] uppercase tracking-widest font-bold text-muted ml-2">Phone</label>
+                      <label htmlFor="contact-phone" className="text-[10px] uppercase tracking-widest font-bold text-muted ml-2">Phone</label>
                       <input
+                        id="contact-phone"
                         name="phone"
                         value={formData.phone}
                         onChange={handleChange}
                         type="tel"
+                        autoComplete="tel"
                         className={`w-full bg-bg border ${errors.phone ? 'border-red-500/50' : 'border-border'} p-4 rounded-xl focus:outline-none focus:border-accent transition-all duration-300 text-sm`}
                         placeholder="+1 234 567 890"
                       />
@@ -357,9 +363,10 @@ export default function Contact() {
                       </div>
                     </div>
                     <div className="space-y-1">
-                      <label className="text-[10px] uppercase tracking-widest font-bold text-muted ml-2">Service</label>
+                      <label htmlFor="contact-service" className="text-[10px] uppercase tracking-widest font-bold text-muted ml-2">Service</label>
                       <div className="relative">
                         <select 
+                          id="contact-service"
                           name="subject"
                           value={formData.subject}
                           onChange={handleChange}
@@ -373,7 +380,7 @@ export default function Contact() {
                           <option>Mobile App</option>
                         </select>
                         <div className="absolute right-4 top-1/2 -translate-y-1/2 pointer-events-none text-muted">
-                          <svg width="12" height="8" viewBox="0 0 12 8" fill="none" xmlns="http://www.w3.org/2000/svg">
+                          <svg width="12" height="8" viewBox="0 0 12 8" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
                             <path d="M1 1L6 6L11 1" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
                           </svg>
                         </div>
@@ -382,8 +389,9 @@ export default function Contact() {
                   </div>
 
                   <div className="space-y-1">
-                    <label className="text-[10px] uppercase tracking-widest font-bold text-muted ml-2">Message</label>
+                    <label htmlFor="contact-message" className="text-[10px] uppercase tracking-widest font-bold text-muted ml-2">Message</label>
                     <textarea
+                      id="contact-message"
                       name="message"
                       value={formData.message}
                       onChange={handleChange}
@@ -467,7 +475,9 @@ export default function Contact() {
               </p>
             </div>
             <button 
+              type="button"
               onClick={() => setShowToast(false)} 
+              aria-label="Dismiss notification"
               className="text-muted hover:text-white transition-colors p-1 cursor-pointer"
             >
               <svg width="14" height="14" viewBox="0 0 14 14" fill="none" xmlns="http://www.w3.org/2000/svg">

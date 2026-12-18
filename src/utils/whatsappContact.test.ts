@@ -69,3 +69,29 @@ Looking forward to hearing from you!
 Thank you.`
   );
 });
+
+test('includes pre-selected service cleanly while still excluding mobile number', () => {
+  const url = buildWhatsAppUrl({
+    fullName: 'Aarav Patel',
+    mobileNumber: '9876543210',
+    service: 'Website Development',
+  });
+
+  const decodedMessage = new URL(url).searchParams.get('text');
+  assert.ok(decodedMessage);
+  assert.equal(decodedMessage.includes('9876543210'), false);
+  assert.equal(
+    decodedMessage,
+    `Hello PixelCraft Team! 👋
+
+I'm Aarav Patel
+
+I'm interested in your Website Development service.
+
+I'd like to know more about PixelCraft | Creative Studio.
+
+Looking forward to hearing from you!
+
+Thank you.`
+  );
+});

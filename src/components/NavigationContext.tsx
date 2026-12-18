@@ -1,11 +1,18 @@
-import React, { createContext, useContext, useState, useEffect } from 'react';
+import React, { createContext, useContext, useState, useEffect, useCallback } from 'react';
 import gsap from 'gsap';
+import { syncDocumentSeo } from '../utils/seo';
 
 export type PageType = 'home' | 'about' | 'services' | 'work' | 'process' | 'privacy' | 'terms' | 'cookie';
 
 interface NavigationContextType {
   page: PageType;
   setPage: (page: PageType) => void;
+  isWhatsAppOpen: boolean;
+  preselectedService: string | null;
+  openWhatsAppPopup: (service?: string) => void;
+  closeWhatsAppPopup: () => void;
+  toggleWhatsAppPopup: () => void;
+  setPreselectedService: (service: string | null) => void;
 }
 
 const NavigationContext = createContext<NavigationContextType | undefined>(undefined);
@@ -40,6 +47,12 @@ export function NavigationProvider({ children }: { children: React.ReactNode }) 
   };
 
   const [page, setPageState] = useState<PageType>(getPageFromPath);
+  const [isWhatsAppOpen, setIsWhatsAppOpen] = useState(false);
+  const [preselectedService, setPreselectedService] = useState<string | null>(null);
+
+  useEffect(() => {
+    syncDocumentSeo(page);
+  }, [page]);
 
   useEffect(() => {
     const handlePopState = () => {
@@ -50,6 +63,25 @@ export function NavigationProvider({ children }: { children: React.ReactNode }) 
     return () => {
       window.removeEventListener('popstate', handlePopState);
     };
+  }, []);
+
+  const openWhatsAppPopup = useCallback((service?: string) => {
+    setPreselectedService(service ?? null);
+    setIsWhatsAppOpen(true);
+  }, []);
+
+  const closeWhatsAppPopup = useCallback(() => {
+    setIsWhatsAppOpen(false);
+  }, []);
+
+  const toggleWhatsAppPopup = useCallback(() => {
+    setIsWhatsAppOpen((prev) => {
+      if (prev) {
+        return false;
+      }
+      setPreselectedService(null);
+      return true;
+    });
   }, []);
 
   const setPage = (newPage: PageType) => {
@@ -145,7 +177,18 @@ export function NavigationProvider({ children }: { children: React.ReactNode }) 
   };
 
   return (
-    <NavigationContext.Provider value={{ page, setPage }}>
+    <NavigationContext.Provider
+      value={{
+        page,
+        setPage,
+        isWhatsAppOpen,
+        preselectedService,
+        openWhatsAppPopup,
+        closeWhatsAppPopup,
+        toggleWhatsAppPopup,
+        setPreselectedService,
+      }}
+    >
       {children}
     </NavigationContext.Provider>
   );

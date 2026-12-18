@@ -343,15 +343,23 @@ export default function Testimonials() {
 
                 {/* Top Editorial Metadata Row */}
                 <div className="relative z-10 flex flex-wrap items-center justify-between gap-4 pb-6 border-b border-white/[0.07]">
-                  <div className="flex items-center gap-2.5 text-xs text-white/50 font-medium">
-                    <span className="text-white/80">Featured Completed Client</span>
+                  <div className="flex flex-wrap items-center gap-2.5 text-xs text-white/50 font-medium">
+                    <span className="text-white/80">
+                      {hasQuote ? 'CLIENT FEEDBACK RECEIVED' : 'Featured Completed Client'}
+                    </span>
                     <span aria-hidden="true" className="text-white/25">
                       ·
                     </span>
                     <span>{activeItem.projectName}</span>
                   </div>
-                  <span className="font-mono text-[11px] uppercase tracking-[0.2em] text-white/35">
-                    {hasQuote ? 'Verified Feedback' : 'Feedback Pending'}
+                  <span
+                    className={`font-mono text-[11px] uppercase tracking-[0.2em] ${
+                      hasQuote ? 'text-accent' : 'text-white/35'
+                    }`}
+                  >
+                    {hasQuote
+                      ? (activeItem.feedbackStatusLabel ?? 'Feedback Received')
+                      : 'Feedback Pending'}
                   </span>
                 </div>
 
@@ -365,29 +373,16 @@ export default function Testimonials() {
                   </span>
 
                   {hasQuote ? (
-                    <blockquote className="space-y-6">
-                      <p className="font-serif italic text-2xl sm:text-3xl lg:text-[2.25rem] leading-[1.32] text-white text-balance">
+                    <div className="space-y-5">
+                      {activeItem.feedbackHeading && (
+                        <p className="font-serif italic text-3xl sm:text-4xl lg:text-[2.6rem] leading-[1.15] text-white/95 text-balance">
+                          {activeItem.feedbackHeading}
+                        </p>
+                      )}
+                      <p className="text-sm sm:text-base text-white/55 leading-relaxed max-w-xl">
                         {activeItem.feedback}
                       </p>
-                      <footer className="flex items-center gap-4 pt-2">
-                        {activeItem.clientPhoto && (
-                          <img
-                            src={activeItem.clientPhoto}
-                            alt={activeItem.clientName}
-                            referrerPolicy="no-referrer"
-                            className="w-11 h-11 rounded-full object-cover border border-white/15"
-                          />
-                        )}
-                        <div className="text-sm">
-                          <span className="font-bold text-white block">
-                            {activeItem.clientName}
-                          </span>
-                          <span className="text-white/50">
-                            {activeItem.companyName}
-                          </span>
-                        </div>
-                      </footer>
-                    </blockquote>
+                    </div>
                   ) : (
                     <div className="space-y-5">
                       <p className="font-serif italic text-3xl sm:text-4xl lg:text-[2.6rem] leading-[1.15] text-white/95 text-balance">
@@ -411,23 +406,27 @@ export default function Testimonials() {
                       Client
                     </span>
                     <span className="text-sm font-semibold text-white">
-                      {activeItem.clientName}
+                      {activeItem.reviewerName ?? activeItem.clientName}
                     </span>
                   </div>
                   <div>
                     <span className="block text-[10px] font-mono uppercase tracking-[0.2em] text-white/35 mb-1">
-                      Business
+                      {activeItem.reviewerRole ? 'Designation' : 'Business'}
                     </span>
                     <span className="text-sm font-semibold text-white/85">
-                      {activeItem.companyName}
+                      {activeItem.reviewerRole ?? activeItem.companyName}
                     </span>
                   </div>
                   <div>
                     <span className="block text-[10px] font-mono uppercase tracking-[0.2em] text-white/35 mb-1">
-                      Delivery
+                      {activeItem.reviewerBusiness ? 'Business' : 'Delivery'}
                     </span>
-                    <span className="text-sm font-semibold text-accent">
-                      {activeItem.projectStatus}
+                    <span
+                      className={`text-sm font-semibold ${
+                        activeItem.reviewerBusiness ? 'text-white/85' : 'text-accent'
+                      }`}
+                    >
+                      {activeItem.reviewerBusiness ?? activeItem.projectStatus}
                     </span>
                   </div>
                 </div>
