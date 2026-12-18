@@ -57,7 +57,7 @@ export function buildWhatsAppMessage(values: WhatsAppFormValues): string {
     ? `I'm interested in your ${selectedService} service.`
     : "I'm interested in your services.";
 
-  return `Hello PixelCraft Team! 👋
+  return `Hello PixelCraft Team!
 
 I'm ${visitorName}
 

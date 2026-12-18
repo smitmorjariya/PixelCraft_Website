@@ -82,7 +82,7 @@ test('includes pre-selected service cleanly while still excluding mobile number'
   assert.equal(decodedMessage.includes('9876543210'), false);
   assert.equal(
     decodedMessage,
-    `Hello PixelCraft Team! 👋
+    `Hello PixelCraft Team!
 
 I'm Aarav Patel
 
